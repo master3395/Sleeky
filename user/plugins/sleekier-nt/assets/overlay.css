@@ -6,6 +6,21 @@
   margin-top: 1rem;
   text-align: left;
 }
+.nt-extra label,
+.nt-extra .upload-password-label {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+.nt-extra input[type="password"],
+.nt-extra input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+.nt-page .logo img {
+  height: var(--logo, 96px);
+  max-width: min(calc(var(--logo, 96px) * 2.9), 80vw);
+  object-fit: contain;
+}
 .nt-upload {
   width: min(40rem, 92vw);
   margin: 1.25rem auto 0;
