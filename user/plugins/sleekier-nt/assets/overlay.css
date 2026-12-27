@@ -1,0 +1,46 @@
+.nt-extra,
+.nt-upload,
+.nt-page .static-page-content,
+.nt-page .upload-auth-form,
+.nt-page .upload-files-frontend-shell {
+  margin-top: 1rem;
+  text-align: left;
+}
+.nt-upload {
+  width: min(40rem, 92vw);
+  margin: 1.25rem auto 0;
+  padding: 1.25rem;
+}
+.nt-upload h2 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+.nt-muted { opacity: 0.8; font-size: 0.9rem; }
+.nt-upload input[type="file"] { display: block; width: 100%; margin: 0.75rem 0; }
+.nt-upload button,
+.nt-page button,
+.nt-page input[type="submit"] {
+  margin-top: 0.75rem;
+}
+.nt-ok, .nt-err { padding: 0.75rem; border-radius: 8px; margin: 0.75rem 0; }
+.nt-ok { background: #f0fff4; color: #22543d; }
+.nt-err { background: #fed7d7; color: #742a2a; }
+.nt-page { width: min(48rem, 94vw); }
+.nt-page .static-page-content a { color: var(--accent, #007bff); }
+footer .cookie-settings-trigger { cursor: pointer; }
+.cookie-consent-banner[aria-hidden="true"] {
+  transform: translateY(110%);
+  pointer-events: none;
+}
+.nt-page .static-page-content,
+.nt-page .upload-auth-form,
+.nt-page form {
+  color: inherit;
+}
+.nt-page input[type="text"],
+.nt-page input[type="email"],
+.nt-page input[type="password"],
+.nt-page textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0.35rem 0 0.75rem;
+}
+.sleekier-nt-admin-email { filter: blur(4px); cursor: pointer; }
+.sleekier-nt-admin-email.is-visible { filter: none; }

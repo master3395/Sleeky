@@ -1,29 +1,16 @@
-# OS generated files #
-######################
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
+.idea/
+.vscode/
 
+# YOURLS and site secrets
+user/config.php
+frontend/config.php
+frontend/config-old.php
 
-# Ignore YOURLS install #
-######################
-/admin
-/css
-/images
-/includes
-/js
-/pages
-/user
-composer.json
-yourls-api.php
-yourls-go.php
-yourls-infos.php
-yourls-loader.php
-assets/.sublime-grunt.cache
-.htaccess
-node_modules
-package-lock.json
+# Images uploaded through Sleekier settings
+/user/sleekier/
+
+# Release zips
+/sleekier-*.zip
+/*.zip

@@ -1,0 +1,449 @@
+/*
+ * Sleekier admin theme. Loaded after the YOURLS stylesheets and restyles their markup as is, so forms,
+ * scripts and fields added by other plugins keep working.
+ *
+ * Light and dark share these rules: light-dark() picks a value based on the color-scheme that
+ * sleekier_admin_head() sets. --accent and --on-accent come from the settings.
+ */
+
+@font-face { font-family: Montserrat; src: url(fonts/montserrat.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Open Sans"; src: url(fonts/open-sans.woff2) format("woff2"); font-weight: 300 800; font-display: swap; }
+
+:root {
+	--page: light-dark(#eef0f3, #17191c);
+	--surface: light-dark(#ffffff, #212429);
+	--raised: light-dark(#f3f5f8, #2c3036);
+	--line: light-dark(#d5dae1, #3d434b);
+	--field-line: light-dark(#858d99, #7a828e);
+	--text: light-dark(#1c2025, #e6e8eb);
+	--muted: light-dark(#59616c, #a4acb7);
+	/* The accent, but always dark or light enough to read */
+	--link: light-dark(oklch(from var(--accent) min(l, .45) c h), oklch(from var(--accent) max(l, .78) c h));
+	--danger: light-dark(#b3261e, #c93a31);
+	--sidebar: 232px;
+	--bar: 56px;
+}
+
+/* Base */
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: var(--page); color: var(--text); text-align: start; }
+body, div, p, td, th, input, input.text, input.button, select, textarea, table.tblSorter, .jquery-notify-bar { font-family: var(--font, "Open Sans"), system-ui, sans-serif; }
+body, div, p, td { font-size: 14px; line-height: 1.55; }
+h2 { margin: 0 0 12px; font-size: 22px; line-height: 1.3; }
+h3 { margin: 24px 0 8px; font-size: 16px; }
+a, a:link, a:active, a:visited { color: var(--link); }
+:focus-visible, td.actions .button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+code, tt, .sub_wrap span { padding: 1px 5px; border-radius: 4px; background: var(--raised); color: inherit; overflow-wrap: anywhere; }
+pre { overflow-x: auto; }
+
+/* Page frame */
+header[role="banner"] { display: none; }
+#wrap { max-width: none; min-height: 0; margin: 0 0 0 var(--sidebar); padding: 28px 32px 48px; border: 0; border-radius: 0; background: none; }
+
+.sk-brand { position: fixed; inset: 0 auto auto 0; z-index: 20; display: flex; align-items: center; width: var(--sidebar); height: var(--bar); padding: 0 20px; background: var(--accent); }
+.sk-brand a { display: flex; }
+.sk-brand img { height: 32px; max-width: 190px; object-fit: contain; object-position: left; }
+.sk-menu { display: none; }
+
+nav[role="navigation"] { position: fixed; inset: var(--bar) auto 0 0; z-index: 10; display: flex; flex-direction: column; width: var(--sidebar); padding-bottom: 63px; overflow-y: auto; background: var(--surface); }
+ul#admin_menu, ul#admin_menu ul { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+ul#admin_menu { flex: 1 0 auto; display: flex; flex-direction: column; min-height: 0; padding: 12px 0 0; }
+ul#admin_menu li, ul#admin_menu li:hover { padding: 0; list-style: none; color: var(--muted); }
+ul#admin_menu li > a { display: flex; align-items: center; gap: 10px; padding: 8px 20px; color: var(--text); }
+ul#admin_menu li > a:hover { background: var(--raised); text-decoration: none; }
+ul#admin_menu .admin_menu_sublevel > a { padding-left: 48px; color: var(--muted); }
+
+/* The theme switch and the user stay at the bottom, above the version in the footer. The padding under the menu is the
+   height of that footer: two lines of text, one on phones. It keeps the space between the three blocks equal. */
+ul#admin_menu > :is(#admin_menu_logout_link, .sk-theme) { margin-inline: 20px; }
+ul#admin_menu > .sk-theme { margin-top: auto; padding-top: 16px; }
+ul#admin_menu #admin_menu_logout_link { display: flex; align-items: center; gap: 10px; padding: 16px 0 0; }
+#admin_menu_logout_link span { flex: 1; min-width: 0; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
+#admin_menu_logout_link strong { display: block; color: var(--text); font-size: 14px; }
+ul#admin_menu #admin_menu_logout_link a { gap: 6px; padding: 6px 10px; border: 1px solid var(--field-line); border-radius: 6px; font-size: 13px; font-weight: 600; }
+
+/* Icons: icons.svg is one row of them, --i is the place in that row. Links of other plugins get the plug.
+   The number in the address is how many there are, so browsers fetch the file again when that changes. */
+#admin_menu_logout_link::before, #admin_menu_logout_link a::before, .sk-button::before, .sk-menu::before, .admin_menu_toplevel > a::before, #admin_menu_help_link > a::before, .sk-theme span::before, .sk-filters summary::before, .sk-copy::before, .sk-trash::before {
+	content: "";
+	flex: none;
+	width: 18px;
+	height: 18px;
+	background: currentcolor;
+	mask: url(img/icons.svg?16) calc(var(--i, 2) * -18px) 0 / 288px 18px;
+}
+#admin_menu_logout_link { --i: 8; }
+#admin_menu_logout_link a { --i: 10; }
+#admin_menu_admin_link { --i: 0; }
+#admin_menu_tools_link { --i: 1; }
+#admin_menu_homepage_link { --i: 3; }
+#admin_menu_help_link { --i: 4; }
+.sk-theme [value="light"] + span { --i: 5; }
+.sk-theme [value="dark"] + span { --i: 6; }
+.sk-theme [value="auto"] + span { --i: 7; }
+.sk-filters summary { --i: 9; }
+.sk-button:has(#add-button) { --i: 0; }
+.sk-button:has(#submit-sort) { --i: 11; }
+.sk-button:has(#submit-clear-filter) { --i: 12; }
+.sk-menu { --i: 13; }
+.sk-copy { --i: 14; }
+.sk-trash { --i: 15; }
+
+/* Follow the device, light or dark. The filter on the Plugins page looks the same. */
+:is(.sk-theme, .sk-plugins) fieldset { display: flex; margin: 0; padding: 3px; border: 0; border-radius: 8px; background: var(--raised); }
+.sk-theme legend { position: absolute; clip-path: inset(50%); }
+:is(.sk-theme, .sk-plugins) label { flex: 1; cursor: pointer; }
+:is(.sk-theme, .sk-plugins) fieldset input { position: absolute; opacity: 0; }
+:is(.sk-theme, .sk-plugins) span { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 6px; color: var(--muted); font-size: 12px; }
+:is(.sk-theme, .sk-plugins) label:hover span { color: var(--text); }
+:is(.sk-theme, .sk-plugins) :checked + span { background: var(--surface); color: var(--text); font-weight: 600; }
+:is(.sk-theme, .sk-plugins) :focus-visible + span { outline: 2px solid var(--link); }
+
+#footer { position: fixed; inset: auto auto 0 0; z-index: 11; width: var(--sidebar); margin: 0; background: var(--surface); text-align: start; }
+#footer p { max-width: none; padding: 11px 20px 14px; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: 12px; }
+#footer p a { padding: 0; background: none; color: inherit; text-decoration: underline; }
+
+/* Form controls */
+input.text, input:is([type="text"], [type="password"], [type="file"], [type="url"], [type="email"], [type="number"], [type="search"], [type="tel"], [type="date"]), select, textarea {
+	min-height: 36px;
+	margin: 2px;
+	padding: 6px 10px;
+	border: 1px solid var(--field-line);
+	border-radius: 6px;
+	background-color: var(--surface);
+	color: var(--text);
+	font-size: 14px;
+}
+input.text:focus, textarea:focus { margin: 2px; border: 1px solid var(--link); }
+input[type="file"] { border-color: var(--line); }
+::file-selector-button { border: 1px solid var(--field-line); border-radius: 4px; background: var(--raised); color: var(--text); font: inherit; }
+/* Plugins also use buttons without a class, :where() lets their own style win */
+input.button, input.primary, :where(#wrap input[type="submit"]:not([class]), #wrap button:is(:not([class]), .button)) {
+	min-height: 36px;
+	padding: 6px 16px;
+	border: 1px solid var(--field-line);
+	border-radius: 6px;
+	background: var(--surface);
+	color: var(--text);
+	font-size: 14px;
+	font-weight: 600;
+}
+input.button:hover { background: var(--raised); }
+input.primary, #add-button, .login input.button, :where(#wrap button.button.primary) { border-color: transparent; background: var(--accent); color: var(--on-accent); }
+input.primary:hover, #add-button:hover, .login input.button:hover { background: color-mix(in srgb, var(--accent), #000 15%); }
+#add-button.disabled, #add-button.loading { border-color: transparent; background-color: var(--raised); color: var(--muted); }
+
+.sk-button { position: relative; display: inline-block; }
+.sk-button::before { position: absolute; left: 12px; top: calc(50% - 9px); pointer-events: none; }
+.sk-button:has(#add-button, #submit-sort)::before { background: var(--on-accent); }
+.sk-button:has(.disabled)::before { background: var(--muted); }
+.sk-button input.button { margin: 0; padding-left: 36px; }
+
+/* New link */
+#new_url { margin: 16px 0; padding: 20px; border: 0; border-radius: 8px; background: var(--surface); text-align: start; }
+#new_url div { padding: 0; background: none; }
+#new_url_form { padding: 0; }
+#new_url_form > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#add-url { flex: 1 1 260px; width: auto; min-width: 0; }
+#add-keyword { width: 140px; }
+#new_url #feedback { width: auto; margin: 12px 0 0; border: 0; background: none; color: var(--text); }
+
+/* Tables */
+table.tblSorter { margin: 16px 0 0; border-collapse: separate; border-spacing: 0 2px; background: none; font-size: 14px; }
+table.tblSorter thead tr th, table.tblSorter tfoot tr th, table.tblSorter th.header { padding: 10px 12px; border: 0; background-color: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; }
+table.tblSorter thead tr .tablesorter-header { padding-right: 22px; }
+table.tblSorter thead tr .tablesorter-headerAsc, table.tblSorter thead tr .tablesorter-headerDesc { background-color: var(--raised); }
+table.tblSorter tfoot tr { background: none; }
+table.tblSorter tbody td, table.tblSorter tbody tr.normal-row td { padding: 10px 12px; background: var(--surface); color: var(--text); vertical-align: middle; }
+table.tblSorter tbody tr:hover td, table.tblSorter tbody tr.normal-row:hover td, table.tblSorter tbody tr.alt-row:hover td, tr.edit-row td { background: var(--raised) !important; }
+#main_table td.keyword, tr.plugin.active td:first-child { box-shadow: inset 4px 0 var(--accent); }
+#main_table td.keyword a { font-weight: 600; }
+td.url { min-width: 180px; overflow-wrap: anywhere; }
+td.url small a { color: var(--muted); }
+td.timestamp, td.clicks { white-space: nowrap; }
+#main_table tfoot th, #main_table tfoot th div { font-size: 13px; font-weight: 400; }
+body.desktop tr.plugin td.plugin_desc small { visibility: visible; color: var(--muted); }
+
+/* Row buttons: always visible, YOURLS only shows them on hover, which touch screens don't have */
+body.desktop td.actions .button, td.actions .button { width: 32px; height: 32px; margin: 0 4px 0 0; border: 0; border-radius: 6px; background-color: light-dark(#e6eaf0, #c9ced6); background-size: 16px; opacity: 1; pointer-events: auto; }
+td.actions { white-space: nowrap; }
+#main_table td.actions .button { float: none; display: inline-block; vertical-align: middle; }
+tr.edit-row input, tr.edit-row input:focus { margin-left: 6px; }
+body td.actions .button:hover { background-color: light-dark(#d2d9e3, #fff); }
+/* Only the icons of YOURLS are known to be readable on a dark button, plugins may use black ones */
+#main_table td.actions :is(.button_stats, .button_share, .button_edit, .button_delete) { background-color: light-dark(#e6eaf0, #343a45); }
+#main_table td.actions :is(.button_stats, .button_share, .button_edit, .button_delete):hover { background-color: light-dark(#d2d9e3, #181a1e); }
+body.desktop td.actions .button.disabled, td.actions .button.disabled { opacity: .5; cursor: default; }
+/* Their icon comes from sleekier_admin_head() */
+td.actions .button.disabled:not(.loading) { background-position: center; background-repeat: no-repeat; }
+body.desktop td.actions a, body.desktop td.actions input { opacity: 1; pointer-events: auto; }
+
+/* Filters above the table, admin.js moves them there */
+.sk-filters { margin: 16px 0; padding: 16px 20px; border-radius: 8px; background: var(--surface); }
+.sk-filters summary { display: none; }
+#filter_form { float: none; max-width: none; }
+#filter_options { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 28px; }
+.sk-filter { position: relative; display: flex; align-items: center; gap: 6px; padding-top: 24px; }
+.sk-filter > span:first-child { position: absolute; top: 0; white-space: nowrap; color: var(--muted); font-size: 13px; }
+.sk-filter :is(input, select), .sk-filter input.text:focus { margin: 0; }
+#filter_buttons { float: none; }
+.sk-rows { float: left; display: flex; align-items: center; gap: 4px; }
+.sk-rows input { width: 56px; text-align: center; }
+.navigation .nav_total { display: inline; margin: 0 8px 0 0; color: var(--muted); }
+#pagination { width: auto; line-height: 36px; }
+.navigation .nav_link a, .navigation .nav_current { min-width: 32px; padding: 4px 8px; line-height: 26px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.navigation .nav_current { border: 0; background: var(--accent); color: var(--on-accent); }
+.navigation .nav_link a:hover { border-color: var(--line); background: var(--raised); }
+
+/* Date picker */
+.datepicker { margin-top: 16px; }
+.datepicker, .datepicker th, .datepicker tfoot td, .datepicker tbody td { border-color: var(--line); background: var(--surface); color: var(--text); }
+.datepicker tbody td.date.over { background: var(--raised); }
+.datepicker tbody td.date.chosen { background: var(--accent); color: var(--on-accent); }
+
+/* Share boxes */
+#shareboxes { overflow: visible; }
+#shareboxes::after { content: ""; display: block; clear: both; }
+div.share { height: auto; min-height: 172px; margin: 0 16px 16px 0; padding: 16px 20px; border: 0; border-radius: 8px; background: var(--surface); }
+#copybox, #sharebox, #tweet_body, #copylink { max-width: 100%; }
+#copybox { width: 320px; }
+#origlink { vertical-align: bottom; }
+#charcount { color: var(--muted); }
+#share_links a { color: var(--link); }
+#share_links #share_tw, #share_links #share_fb { padding-left: 24px; background-size: auto 16px; }
+#share_tw { background-image: url(img/x.svg); }
+
+/* Messages */
+.notice, .sk-message { width: auto; margin: 0 0 16px; padding: 12px 16px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.notice p { margin: 0; }
+.sk-message.sk-error { background: color-mix(in srgb, var(--danger) 18%, var(--surface)); }
+.sk-message ul { margin: 4px 0 0; padding-left: 20px; }
+.error, .warning, .success { padding: 2px 6px; border-radius: 4px; background: var(--raised); color: var(--text); }
+.jquery-notify-bar { padding: 14px 16px; border: 0; color: #fff; font-size: 15px; opacity: 1; text-shadow: none; }
+.jquery-notify-bar.success { background: #1b6e3c; color: #fff; }
+.jquery-notify-bar.error, .jquery-notify-bar.fail { background: #b3261e; color: #fff; }
+.jquery-notify-bar a { color: #fff !important; }
+
+/* Delete confirmation, new in YOURLS 1.10 */
+#delete-confirm-dialog { width: 34em; max-width: calc(100vw - 32px); height: fit-content; max-height: 90vh; margin: auto; border: 0; border-radius: 10px; background: var(--surface); color: var(--text); }
+#delete-confirm-dialog > div[name="dialog_title"] { padding: 20px 24px 0; border-radius: 0; background: none; color: inherit; font-size: 18px; font-weight: 600; text-align: start; }
+#delete-confirm-dialog div.confirm-message { width: auto; height: auto; padding: 8px 24px 16px; background: none; }
+#delete-confirm-dialog div.confirm-message ul { padding: 0; border: 0; }
+#delete-confirm-dialog div.confirm-message ul li span { padding: 0; border: 0; color: inherit; font-weight: 600; overflow-wrap: anywhere; }
+#delete-confirm-dialog div.button-group { width: auto; height: auto; padding: 16px 24px; border-radius: 0; background: var(--raised); }
+#delete-confirm-dialog input.primary { background: var(--danger); color: #fff; }
+#delete-confirm-dialog::backdrop { background: #000; opacity: .6; }
+
+/* Plugins page. body.plugins and body.tools are only those pages of YOURLS, not the pages plugins add. */
+.sk-plugins { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0; }
+.sk-plugins input[type="search"] { flex: 0 1 280px; min-width: 0; margin: 0; }
+.sk-plugins span { padding: 5px 12px; font-size: 13px; white-space: nowrap; }
+#main_table tbody tr.plugin[hidden] { display: none; }
+body.plugins td.plugin_name { font-weight: 600; }
+body.plugins td.plugin_version { color: var(--muted); }
+body.plugins td.plugin_actions a:not(.button) { display: inline-block; min-width: 104px; padding: 5px 12px; border: 1px solid var(--field-line); border-radius: 6px; color: var(--text); font-size: 13px; font-weight: 600; text-align: center; }
+body.plugins tr.inactive td.plugin_actions a:not(.button) { border-color: var(--link); color: var(--link); }
+body.plugins td.plugin_actions a:not(.button):hover { background: var(--page); text-decoration: none; }
+.sk-trash { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-left: 6px; padding: 0; border: 1px solid var(--field-line); border-radius: 6px; background: none; color: var(--muted); vertical-align: middle; cursor: pointer; }
+.sk-trash:hover { border-color: var(--danger); background: var(--danger); color: #fff; }
+#sk-delete { width: 30em; max-width: calc(100vw - 32px); padding: 20px 24px; border: 0; border-radius: 10px; background: var(--surface); color: var(--text); }
+#sk-delete::backdrop { background: #000; opacity: .6; }
+#sk-delete button { min-height: 36px; margin-right: 6px; padding: 6px 16px; border: 1px solid var(--field-line); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+#sk-delete button:hover { background: var(--raised); }
+#sk-delete button.sk-danger { border-color: transparent; background: var(--danger); color: #fff; }
+
+/* Tools page, admin.js makes the cards */
+.sk-card { margin: 0 0 16px; padding: 20px 24px; border-radius: 8px; background: var(--surface); }
+.sk-card > :last-child { margin-bottom: 0; }
+.sk-card details { margin: 16px 0; padding: 10px 16px; border-radius: 6px; background: var(--raised); }
+.sk-card summary { font-weight: 600; cursor: pointer; }
+.sk-copy { font-family: inherit; display: inline-flex; align-items: center; gap: 6px; margin: 0 6px; vertical-align: middle; }
+body.tools main { max-width: 860px; padding: 0; }
+body.tools main span { padding: 0; background: none; font-weight: 600; }
+body.tools main ul:has(> li > h3) { padding: 0; list-style: none; }
+body.tools main :is(pre, p > code:only-child, br + tt) { display: block; margin: 0; padding: 10px 12px; border-radius: 6px; background: var(--raised); }
+body.tools main pre :is(code, tt) { padding: 0; background: none; }
+body.tools table.tblSorter { width: auto; margin: 12px 0; }
+body.tools table.tblSorter tr :is(th, td), body.tools table.tblSorter tr:hover td { padding: 6px 24px 6px 0; background: none !important; }
+
+/* Bookmarklets */
+.sub_wrap { max-width: 760px; text-align: start; }
+a.bookmarklet, a.bookmarklet:link, a.bookmarklet:visited { padding: 8px 12px 8px 40px; border: 1px solid var(--field-line); border-radius: 6px; background-color: var(--raised); background-position: 9px center; color: var(--text); font-weight: 600; cursor: grab; }
+
+/* Statistics */
+#tabs ul#headers, ul.toggle_display { border-color: var(--line); }
+#tabs ul#headers { display: flex; flex-wrap: wrap; gap: 4px; float: none; margin: 0; padding: 0; }
+#tabs ul#headers li, #tabs ul#headers li h2 { margin: 0; font-size: 15px; }
+#tabs ul#headers li a, #stats_lines li a { display: inline-block; padding: 8px 14px; border: 0; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; background: none; color: var(--text); }
+#tabs ul#headers li a:hover, #stats_lines li a:hover { background: var(--raised); }
+#tabs ul#headers li a.selected, #tabs ul#headers li a.selected:hover, #stats_lines li a.selected, #stats_lines li a.selected:hover { border: 0; border-bottom: 3px solid var(--accent); background: var(--surface); }
+.tab { padding: 20px; border-radius: 0 0 8px 8px; background: var(--surface); overflow-x: auto; }
+.tab td { padding-right: 16px; vertical-align: top; }
+#historical_clicks li { background: none !important; }
+#historical_clicks li:hover { background: var(--raised) !important; }
+/* Google draws the charts for a white page, in fixed colours. Transparent and not none, or hovering stops working. */
+[id^="visualization_"] rect[fill="#ffffff"] { fill: transparent; }
+[id^="visualization_"] rect:is([fill="#cccccc"], [fill="#ebebeb"]) { fill: var(--line); }
+[id^="visualization_"] rect[fill="#333333"] { fill: var(--muted); }
+[id^="visualization_"] path:is([fill="#ffffff"], [fill="#f5f5f5"], [fill^="url("]) { fill: var(--raised); }
+[id^="visualization_"] path:is([stroke="#dddddd"], [stroke="#cccccc"]) { stroke: var(--line); }
+[id^="visualization_"] path[stroke="#ffffff"], [id^="visualization_"] text[stroke="#ffffff"] { stroke: var(--surface); }
+[id^="visualization_"] circle[stroke="#000000"] { stroke: var(--text); }
+[id^="visualization_"] text { fill: var(--text); }
+/* Labels on the light blue slices of a pie */
+[id^="visualization_"] text[fill="#ffffff"] { fill: #0b1a26; }
+
+/* Link Front Page, https://github.com/toineenzo/YOURLS-Link-Front-Page: give its settings our colours */
+#wrap #lfp-admin {
+	--a-fg: var(--text);
+	--a-muted: var(--muted);
+	--a-surface: var(--surface);
+	--a-sunken: var(--raised);
+	--a-input: var(--surface);
+	--a-border: var(--line);
+	--a-border-strong: var(--field-line);
+	--a-accent: var(--link);
+	--a-accent-hover: color-mix(in srgb, var(--link), var(--text) 25%);
+	--a-accent-soft: color-mix(in srgb, var(--accent) 16%, var(--surface));
+	--a-on-accent: light-dark(#fff, #0d0d0d);
+	--a-danger: light-dark(#b3261e, #ff7a6e);
+	--a-danger-soft: light-dark(#fdecea, #3a1f1c);
+	--a-success: light-dark(#2e7d32, #7fcf86);
+	--a-success-soft: light-dark(#e8f5e9, #1d2f1f);
+	--a-warn: light-dark(#8a5a00, #f0c060);
+	--a-warn-soft: light-dark(#fff4dc, #332a17);
+	--a-radius: 6px;
+	--a-radius-lg: 8px;
+	--a-ctrl-h: 36px;
+	margin: 0;
+	font-size: 14px;
+}
+#main_table a.button_lfp_add { width: 32px !important; height: 32px !important; margin: 0 4px 0 0 !important; border-radius: 6px !important; }
+
+/* Plugin Manager, https://github.com/gioxx/YOURLS-PluginManager: the same. Its white boxes are not in its variables. */
+#wrap {
+	--ypm-fg: var(--text);
+	--ypm-fg-muted: var(--muted);
+	--ypm-fg-faint: var(--muted);
+	--ypm-link: var(--link);
+	--ypm-link-strong: var(--link);
+	--ypm-bg: var(--surface);
+	--ypm-bg-soft: var(--surface);
+	--ypm-bg-section: var(--surface);
+	--ypm-bg-row-odd: var(--surface);
+	--ypm-bg-row-even: var(--surface);
+	--ypm-border: var(--line);
+	--ypm-border-strong: var(--line);
+	--ypm-input-border: var(--field-line);
+	--ypm-success-bg: light-dark(#eafaf0, #1d2f1f);
+	--ypm-error-bg: light-dark(#fbeaea, #3a1f1c);
+	--ypm-warn-bg: light-dark(#fff8e9, #332a17);
+	--ypm-warn-text: light-dark(#5c3b00, #f0c060);
+}
+#wrap :is(.form-section, .ypm-installed-header, .ypm-installed-meta-times, .ypm-modal-dialog, .ypm-modal-plugin-line, .ypm-table-infobox) { border-color: var(--line); background: var(--surface); color: var(--text); }
+#wrap :is(.ypm-help-text, .ypm-modal-help, .ypm-actions-legend) { color: var(--muted); }
+#wrap :is(.ypm-modal-dialog h3, .ypm-table-infobox-title) { color: var(--text); }
+#wrap .ypm-drawer-toggle { border-color: var(--line); background: var(--raised); color: var(--text); }
+#wrap .ypm-drawer-toggle.is-active { border-color: var(--link); }
+#wrap :is(.ypm-panel-main .button, .ypm-installed-actions .button, .ypm-modal-actions .button, #github-token-form .button, #ypm-links-per-page-form .button, .ypm-icon-button) { border-color: var(--field-line) !important; background: var(--surface) !important; color: var(--text) !important; }
+#wrap :is(.ypm-panel-main .button, .ypm-installed-actions .button, .ypm-modal-actions .button, #github-token-form .button, #ypm-links-per-page-form .button, .ypm-icon-button):hover { background: var(--raised) !important; }
+
+/* Popular Clicks Extended: light rows under light text */
+#wrap .vaughany-pce-table tr:nth-child(odd) { background: var(--raised); }
+
+/* Login */
+body.login { display: grid; justify-items: center; align-content: center; min-height: 100vh; padding: 24px 16px; }
+.login #wrap { width: 100%; max-width: 360px; margin: 0; padding: 0; }
+.login .sk-brand { position: static; justify-content: center; width: auto; height: 88px; border-radius: 10px 10px 0 0; }
+.login .sk-brand img { height: 44px; max-width: 280px; }
+.login .sk-menu { display: none !important; }
+#login { max-width: none; margin: 0; padding: 24px; border-radius: 0 0 10px 10px; background: var(--surface); }
+#login p { margin: 0 0 14px; font-weight: 600; }
+#login .text { width: 100%; margin: 4px 0 0; }
+#login input.button { width: 100%; min-height: 42px; }
+#login p.error { padding: 10px 12px; }
+.login #footer { position: static; width: auto; background: none; text-align: center; }
+
+/* Settings page */
+.sk-settings { max-width: 760px; }
+.sk-settings fieldset { margin: 0 0 16px; padding: 20px 24px; border: 0; border-radius: 8px; background: var(--surface); }
+.sk-settings legend { float: left; width: 100%; margin-bottom: 12px; padding: 0; font-size: 16px; font-weight: 600; }
+.sk-settings legend ~ * { clear: both; }
+.sk-settings .sk-field { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: 4px 16px; padding: 8px 0; }
+.sk-settings .sk-field > * { grid-column: 2; margin: 0; }
+.sk-settings .sk-field > label:first-child { grid-column: 1; }
+.sk-field small { color: var(--muted); font-size: 13px; }
+.sk-field.sk-html label, .sk-field.sk-links label, .sk-field.sk-image label { align-self: start; padding-top: 7px; }
+.sk-field input[type="color"] { width: 72px; height: 36px; padding: 2px; border: 1px solid var(--field-line); border-radius: 6px; background: var(--surface); cursor: pointer; }
+.sk-field.sk-bool { grid-template-columns: 200px 20px minmax(0, 1fr); }
+.sk-bool input { width: 18px; height: 18px; accent-color: var(--accent); }
+.sk-settings .sk-bool > :is(label, small) { grid-column: 3; }
+.sk-settings .sk-bool > input { grid-column: 2; }
+/* Hide what has no effect with the current choice */
+.sk-settings form:not(:has([data-field="home_mode"] [value="redirect"]:checked)) [data-field="redirect_url"],
+.sk-settings form:not(:has([data-field="home_mode"] [value="shorten"]:checked)) :is([data-field="require_login"], [data-field="placeholder"], [data-field="button_text"], [data-field="custom_keyword"], [data-field="show_stats"], [data-field="show_qr"], [data-field="show_share"]),
+.sk-settings form:has([data-field="captcha"] [value="none"]:checked) :is([data-field="captcha_site_key"], [data-field="captcha_secret"]) { display: none; }
+
+@media (max-width: 900px) {
+	/* Wide tables of plugins scroll inside the page */
+	#wrap { margin: 0; padding: calc(var(--bar) + 20px) 16px 32px; overflow-x: auto; }
+	#wrap :is(input, select, textarea) { max-width: 100%; }
+	.sk-brand { width: 100%; justify-content: space-between; }
+	.sk-menu { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid currentcolor; border-radius: 6px; background: none; color: var(--on-accent); font: 600 14px var(--font, "Open Sans"), system-ui, sans-serif; cursor: pointer; }
+	.sk-menu:focus-visible { outline-color: var(--on-accent); }
+	nav[role="navigation"] { display: none; width: 100%; padding-bottom: 45px; }
+	.sk-menu-open nav[role="navigation"] { display: flex; }
+	ul#admin_menu li > a { padding-block: 12px; }
+	#footer { width: 100%; }
+	body:not(.sk-menu-open) #footer { position: static; background: none; }
+	.sk-filters { padding: 0; }
+	.sk-filters summary { display: flex; align-items: center; gap: 10px; padding: 12px 16px; font-weight: 600; cursor: pointer; }
+	.sk-filters summary::after { content: ""; width: 8px; height: 8px; margin: -4px 4px 0 auto; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; }
+	.sk-filters[open] summary::after { margin-top: 4px; rotate: 225deg; }
+	#filter_form { padding: 4px 16px 16px; }
+	#filter_options { gap: 14px; }
+	.sk-filter { flex: 1 1 100%; min-width: 0; }
+	.sk-filter :is(input, select) { flex: 1 1 0; min-width: 0; }
+
+	/* Tables of links and plugins: a card per row */
+	#main_table { display: flex; flex-direction: column; }
+	#main_table thead { display: none; }
+	#main_table :is(tbody, tfoot, tfoot tr) { display: block; }
+	#main_table tfoot { order: 1; }
+	#main_table tfoot th { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; border-radius: 8px; }
+	#main_table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; margin-bottom: 8px; padding: 12px 16px; border-radius: 8px; background: var(--surface); }
+	#main_table tbody tr:is([id^="id-"], .plugin.active) { box-shadow: inset 4px 0 var(--accent); }
+	#main_table tbody td { grid-column: 1 / -1; min-width: 0; padding: 0; background: none !important; box-shadow: none !important; }
+	#main_table td:is(.keyword, .plugin_name) { grid-area: 1 / 1; font-weight: 600; overflow-wrap: anywhere; }
+	#main_table td:is(.clicks, .plugin_version) { grid-area: 1 / 2; }
+	#main_table td.clicks::before { content: var(--sk-clicks); color: var(--muted); }
+	#main_table td.timestamp { grid-column: 1; }
+	#main_table td.ip { grid-column: 2; }
+	#main_table td:is(.clicks, .ip, .plugin_version) { text-align: end; }
+	#main_table td:is(.timestamp, .ip, .plugin_version, .plugin_author) { color: var(--muted); font-size: 13px; }
+	#main_table td.actions { padding-top: 8px; }
+	#main_table td.actions .button { width: 40px !important; height: 40px !important; margin-right: 8px !important; }
+	.sk-plugins > * { flex: 1 1 100% !important; }
+	body.plugins td.plugin_actions a:not(.button) { padding: 9px 16px; }
+	.sk-trash { width: 40px; height: 40px; }
+	.sk-card { padding: 16px; }
+	body.tools table.tblSorter, body.tools table.tblSorter :is(tbody, tr, th, td) { display: block; }
+	body.tools table.tblSorter thead { display: none; }
+	tr.edit-row input.text { width: 100%; margin: 4px 0 10px !important; }
+	tr.edit-row input.button { margin-left: 0; }
+	#copybox, #sharebox { width: 100%; margin-right: 0; }
+	#copylink, #tweet_body { width: calc(100% - 4px); }
+
+	/* Statistics: one column. The charts have a fixed size, so make them smaller. */
+	.tab { padding: 16px; }
+	.tab > table, .tab > table > tbody, .tab > table > tbody > tr, .tab > table > tbody > tr > td { display: block; padding: 0; }
+	.tab [id^="visualization_"] { zoom: .7; }
+	.sk-settings .sk-field { grid-template-columns: minmax(0, 1fr); }
+	.sk-settings .sk-field > *, .sk-settings .sk-bool > input { grid-column: 1; }
+	.sk-settings .sk-field.sk-bool { grid-template-columns: 20px minmax(0, 1fr); }
+	.sk-settings .sk-bool > :is(label, small) { grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* { transition: none !important; }
+}
