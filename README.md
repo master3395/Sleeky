@@ -1,35 +1,42 @@
-[![sleeky logo](sleeky-frontend/frontend/assets/img/logo-small.png)](https://sleeky.flynntes.com)
+# Sleeky / Sleekier for YOURLS
 
-Sleeky is a minimal interface package for use with [YOURLS](https://github.com/YOURLS/YOURLS), an open source URL shortener. Sleeky adds a public interface and overhauls the backend (admin) interface. Using this theme you can create your own Bitly / URL shortening site or a shortening site for internal use at companies.
+This repository now tracks [Sleekier](https://github.com/toineenzo/Sleekier) 3.1.0 plus a News Targeted overlay.
 
-Sleeky is split into two parts - **frontend** and **backend**.
-* **Frontend** adds a public user interface. Use this for creating a branded URL shortener or shortening service.
-* **Backend** makes the YOURLS backend look a lot prettier and makes various administrative tasks easier.
+Sleeky 2.6.1 remains available on branch `sleeky-2.x` and tag `sleeky-2.6.1`.
 
-[**Sleeky website & demo**](https://sleeky.flynntes.com)
+Sleekier is the successor of Sleeky by Flynn Tesoriero. Credit for Sleekier belongs to Toine Rademacher (toineenzo). This fork keeps the MIT license and those copyright notices.
 
-# Screenshots
-![Frontend Screenshot](http://sleeky.flynntes.com/assets/img/slides/frontend.png)
-![Backend Screenshot](http://sleeky.flynntes.com/assets/img/slides/light_index.png)
+## Layout
 
-## Quick Start
-1. Get a YOURLS install up and running.
-2. Clone this repo.
-3. Move the contents of the `sleeky-frontend` directory to the root of your YOURLS installation.
-4. Open the frontend/config.php file and change the values to suit (Remember to setup reCAPTCHA).
-*Sleeky frontend is now installed a ready*
-5. Move the `sleeky-backend` folder to the `user/plugins/` folder of your YOURLS installation.
-6. Activate the plugin in the YOURLS admin area (`example.com/admin/plugins.php`). The plugin will show as Sleeky Backend.
-7. Done. Sleeky is now installed
+- `index.php`: public homepage. Activates through the Sleekier plugin, then the News Targeted overlay.
+- `user/plugins/sleekier/`: Sleekier 3.1.0
+- `user/plugins/sleekier-nt/`: overlay for cookies, legal pages, upload and password fields, SEO tags, and admin email
+- `install/frontend/page-layout-start.php` and `page-layout-end.php`: restyled layouts for About, Contact, Terms, Privacy, login, and register pages
 
-## Documentation 
-Everything you need to know about Sleeky can be found in the Wiki! You can find that [here](https://github.com/Flynntes/Sleeky/wiki)
+## Install
 
-## Help
-Need a hand? I would love to help you out! Head over to my [site](http://flynntes.com/contact). Alternatively, you could open an issue on GitHub or you could [tweet me](http://twitter.com/flynntes).
+1. Install YOURLS 1.10 or newer.
+2. Copy `index.php` to the YOURLS root.
+3. Copy `user/plugins/sleekier` and `user/plugins/sleekier-nt` into `user/plugins/`.
+4. Copy `install/frontend/page-layout-start.php` and `page-layout-end.php` to `frontend/` if the site uses those layouts.
+5. In YOURLS admin, deactivate Sleeky Backend if it is active.
+6. Activate **Sleekier**, then **Sleekier NT Overlay**.
+7. Open Manage Plugins, Sleekier, and set site name, logo, footer links, custom keywords, and hCaptcha.
 
-## Versioning
-Sleeky follows the principles of [Semantic Versioning](http://semver.org/).
+Do not run Sleeky Backend and Sleekier at the same time.
+
+## Overlay notes
+
+The overlay does not edit Sleekier core. It wraps the homepage HTML so later Sleekier updates stay mergeable.
+
+News Targeted sites still keep their own `frontend/` cookie banner, logo, and legal page content. The overlay reads those files when they exist.
+
+Optional link passwords are stored through the Upload and Shorten plugin. YOURLS action hooks receive packed arguments, so the overlay registers a compatible password callback and creates a password row for normal short links.
+
+## Secrets
+
+Do not commit `user/config.php`, captcha secrets, or live `frontend/config.php`.
 
 ## License
-This code is released under the [MIT License](https://github.com/Flynntes/Sleeky/blob/master/LICENSE.md)
+
+MIT. See `LICENSE.md`.
