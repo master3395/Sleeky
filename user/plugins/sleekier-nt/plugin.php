@@ -2,8 +2,8 @@
 /*
 Plugin Name: Sleekier NT Overlay
 Plugin URI: https://yourls.newstargeted.com/
-Description: News Targeted homepage extras for Sleekier: cookies, legal pages, upload, passwords, and SEO tags.
-Version: 1.0.1
+Description: News Targeted homepage extras for Sleekier: cookies, legal pages, upload, passwords, SEO tags, and admin plugin search.
+Version: 1.0.2
 Author: News Targeted
 */
 
@@ -16,6 +16,7 @@ require_once __DIR__ . '/includes/seo.php';
 require_once __DIR__ . '/includes/upload.php';
 require_once __DIR__ . '/includes/layout.php';
 require_once __DIR__ . '/includes/admin-email.php';
+require_once __DIR__ . '/includes/admin-search.php';
 
 yourls_add_action( 'plugins_loaded', 'sleekier_nt_boot' );
 
