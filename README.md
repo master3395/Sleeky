@@ -15,7 +15,7 @@ Sleekier is the successor of Sleeky by Flynn Tesoriero. Credit for Sleekier belo
 
 ## Install
 
-1. Install YOURLS 1.10 or newer.
+1. Install YOURLS 1.10 or newer. The overlay supplies `yourls_esc_html_with_whitelist()` and `yourls_get_flood_delay()` when the core is still 1.10.4.
 2. Copy `index.php` to the YOURLS root.
 3. Copy `user/plugins/sleekier` and `user/plugins/sleekier-nt` into `user/plugins/`.
 4. Copy `install/frontend/page-layout-start.php` and `page-layout-end.php` to `frontend/` if the site uses those layouts.
@@ -27,7 +27,7 @@ Do not run Sleeky Backend and Sleekier at the same time.
 
 ## Overlay notes
 
-The overlay does not edit Sleekier core. It wraps the homepage HTML so later Sleekier updates stay mergeable.
+The overlay does not edit Sleekier core. It wraps the homepage HTML so later Sleekier updates stay mergeable. On YOURLS 1.10.4 it also polyfills the 1.10.5 helpers that Sleekier 3.1.0 calls while rendering the homepage.
 
 News Targeted sites still keep their own `frontend/` cookie banner, logo, and legal page content. The overlay reads those files when they exist.
 

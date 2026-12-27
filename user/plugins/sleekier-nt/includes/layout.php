@@ -63,6 +63,43 @@ function sleekier_nt_inject_home( string $html ): string
     return $html;
 }
 
+function sleekier_nt_css_token( string $value, string $fallback, string $pattern ): string
+{
+    return preg_match( $pattern, $value ) ? $value : $fallback;
+}
+
+function sleekier_nt_theme_head( array $options ): string
+{
+    $accent  = sleekier_nt_css_token( (string) ( $options['accent'] ?? '' ), '#007bff', '/^#[0-9a-fA-F]{3,8}$/' );
+    $bg      = sleekier_nt_css_token( (string) ( $options['home_bg'] ?? '' ), '#007bff', '/^#[0-9a-fA-F]{3,8}$/' );
+    $card    = sleekier_nt_css_token( (string) ( $options['home_card'] ?? '' ), '#ffffff', '/^#[0-9a-fA-F]{3,8}$/' );
+    $logo    = sleekier_nt_css_token( (string) ( $options['logo_size'] ?? '' ), '96px', '/^\d+px$/' );
+    $corners = sleekier_nt_css_token( (string) ( $options['corners'] ?? '' ), '16px', '/^\d+px$/' );
+    $font    = sleekier_nt_css_token( (string) ( $options['home_font'] ?? '' ), 'Open Sans', '/^[A-Za-z0-9 ]+$/' );
+    $heading = sleekier_nt_css_token( (string) ( $options['heading_font'] ?? '' ), 'Montserrat', '/^[A-Za-z0-9 ]+$/' );
+    $image   = (string) ( $options['home_image'] ?? '' );
+    $on_card = function_exists( 'sleekier_ink' ) ? sleekier_ink( $card ) : '#000000';
+    $on_accent = function_exists( 'sleekier_ink' ) ? sleekier_ink( $accent ) : '#ffffff';
+    $on_bg   = $image !== '' ? '#ffffff' : ( function_exists( 'sleekier_ink' ) ? sleekier_ink( $bg ) : '#ffffff' );
+    $scheme  = $on_card === '#000000' ? 'light' : 'dark';
+    $html    = '';
+    if ( function_exists( 'sleekier_font_tags' ) ) {
+        $html .= sleekier_font_tags( $font, $heading );
+    }
+    $html .= '<style>:root{color-scheme:' . $scheme
+        . ';--accent:' . $accent
+        . ';--on-accent:' . $on_accent
+        . ';--bg:' . $bg
+        . ';--on-bg:' . $on_bg
+        . ';--card:' . $card
+        . ';--on-card:' . $on_card
+        . ';--logo:' . $logo
+        . ';--corners:' . $corners
+        . ';--font:\'' . $font . '\''
+        . ';--heading-font:\'' . $heading . '\'}</style>';
+    return $html;
+}
+
 function sleekier_nt_page_start( string $title, string $heading ): void
 {
     $options = function_exists( 'sleekier_options' ) ? sleekier_options() : [];
@@ -74,6 +111,9 @@ function sleekier_nt_page_start( string $title, string $heading ): void
         : 'https://newstargeted.com/favicon.ico';
     $home_css = function_exists( 'sleekier_asset' ) ? sleekier_asset( 'home.css' ) : '';
     $site_name = (string) ( $options['site_name'] ?? 'News Targeted' );
+    $image = !empty( $options['home_image'] ) && function_exists( 'sleekier_url' )
+        ? sleekier_url( (string) $options['home_image'] )
+        : '';
     $e = static function ( string $value ): string {
         return htmlspecialchars( $value, ENT_QUOTES, 'UTF-8' );
     };
@@ -85,7 +125,12 @@ function sleekier_nt_page_start( string $title, string $heading ): void
         echo '<link rel="stylesheet" href="' . $e( $home_css ) . '">';
     }
     echo '<link rel="stylesheet" href="' . $e( sleekier_nt_asset( 'overlay.css' ) ) . '">';
-    echo '</head><body><main><div class="card nt-page">';
+    echo sleekier_nt_theme_head( $options );
+    echo '</head><body>';
+    if ( $image !== '' ) {
+        echo '<img class="background" src="' . $e( $image ) . '" alt="">';
+    }
+    echo '<main><div class="card nt-page">';
     echo '<a class="logo" href="/"><img src="' . $e( $logo ) . '" alt="' . $e( $site_name ) . '"></a>';
     echo '<h1>' . $e( $heading ) . '</h1>';
 }
